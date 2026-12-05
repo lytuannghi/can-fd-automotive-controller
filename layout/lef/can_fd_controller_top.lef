@@ -1,0 +1,323 @@
+VERSION 5.8 ;
+BUSBITCHARS "[]" ;
+DIVIDERCHAR "/" ;
+# Technology: SkyWater 130nm (1 DBU = 1 nm)
+
+MACRO can_fd_controller_top
+  CLASS BLOCK ;
+  ORIGIN 0.000 0.000 ;
+  SIZE 618.000 BY 618.000 ;
+  SYMMETRY X Y R90 ;
+  PIN clk
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+      RECT 78.166 19.000 81.166 24.000 ;
+    END
+  END clk
+  PIN rst_n
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+      RECT 135.500 19.000 138.500 24.000 ;
+    END
+  END rst_n
+  PIN can_rx
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+      RECT 192.833 19.000 195.833 24.000 ;
+    END
+  END can_rx
+  PIN can_tx
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+      RECT 250.166 19.000 253.166 24.000 ;
+    END
+  END can_tx
+  PIN host_tx_req
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+      RECT 307.500 19.000 310.500 24.000 ;
+    END
+  END host_tx_req
+  PIN host_tx_id
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+      RECT 364.833 19.000 367.833 24.000 ;
+    END
+  END host_tx_id
+  PIN host_tx_ide
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+      RECT 422.166 19.000 425.166 24.000 ;
+    END
+  END host_tx_ide
+  PIN host_tx_fdf
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+      RECT 479.500 19.000 482.500 24.000 ;
+    END
+  END host_tx_fdf
+  PIN host_tx_brs
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+      RECT 536.833 19.000 539.833 24.000 ;
+    END
+  END host_tx_brs
+  PIN host_tx_dlc
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+      RECT 78.166 594.000 81.166 599.000 ;
+    END
+  END host_tx_dlc
+  PIN host_tx_payload
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+      RECT 135.500 594.000 138.500 599.000 ;
+    END
+  END host_tx_payload
+  PIN tx_busy
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+      RECT 192.833 594.000 195.833 599.000 ;
+    END
+  END tx_busy
+  PIN tx_done
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+      RECT 250.166 594.000 253.166 599.000 ;
+    END
+  END tx_done
+  PIN rx_fifo_not_empty
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+      RECT 307.500 594.000 310.500 599.000 ;
+    END
+  END rx_fifo_not_empty
+  PIN rx_fifo_id
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+      RECT 364.833 594.000 367.833 599.000 ;
+    END
+  END rx_fifo_id
+  PIN rx_fifo_dlc
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+      RECT 422.166 594.000 425.166 599.000 ;
+    END
+  END rx_fifo_dlc
+  PIN rx_fifo_payload
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+      RECT 479.500 594.000 482.500 599.000 ;
+    END
+  END rx_fifo_payload
+  PIN rx_fifo_pop
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+      RECT 536.833 594.000 539.833 599.000 ;
+    END
+  END rx_fifo_pop
+  PIN cfg_nom_brp
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+      RECT 19.000 78.166 24.000 81.166 ;
+    END
+  END cfg_nom_brp
+  PIN cfg_nom_prop
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+      RECT 19.000 135.500 24.000 138.500 ;
+    END
+  END cfg_nom_prop
+  PIN cfg_nom_phase1
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+      RECT 19.000 192.833 24.000 195.833 ;
+    END
+  END cfg_nom_phase1
+  PIN cfg_nom_phase2
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+      RECT 19.000 250.166 24.000 253.166 ;
+    END
+  END cfg_nom_phase2
+  PIN cfg_nom_sjw
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+      RECT 19.000 307.500 24.000 310.500 ;
+    END
+  END cfg_nom_sjw
+  PIN cfg_data_brp
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+      RECT 19.000 364.833 24.000 367.833 ;
+    END
+  END cfg_data_brp
+  PIN cfg_data_prop
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+      RECT 19.000 422.166 24.000 425.166 ;
+    END
+  END cfg_data_prop
+  PIN cfg_data_phase1
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+      RECT 19.000 479.500 24.000 482.500 ;
+    END
+  END cfg_data_phase1
+  PIN cfg_data_phase2
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+      RECT 19.000 536.833 24.000 539.833 ;
+    END
+  END cfg_data_phase2
+  PIN cfg_data_sjw
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+      RECT 594.000 78.166 599.000 81.166 ;
+    END
+  END cfg_data_sjw
+  PIN cfg_tdc_en
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+      RECT 594.000 135.500 599.000 138.500 ;
+    END
+  END cfg_tdc_en
+  PIN cfg_ssp_offset
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+      RECT 594.000 192.833 599.000 195.833 ;
+    END
+  END cfg_ssp_offset
+  PIN diag_tec
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+      RECT 594.000 250.166 599.000 253.166 ;
+    END
+  END diag_tec
+  PIN diag_rec
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+      RECT 594.000 307.500 599.000 310.500 ;
+    END
+  END diag_rec
+  PIN diag_err_warning
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+      RECT 594.000 364.833 599.000 367.833 ;
+    END
+  END diag_err_warning
+  PIN diag_err_passive
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+      RECT 594.000 422.166 599.000 425.166 ;
+    END
+  END diag_err_passive
+  PIN diag_bus_off
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+      RECT 594.000 479.500 599.000 482.500 ;
+    END
+  END diag_bus_off
+  PIN diag_tdc_delay
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+      RECT 594.000 536.833 599.000 539.833 ;
+    END
+  END diag_tdc_delay
+  PIN VDD
+    DIRECTION INOUT ;
+    USE POWER ;
+    PORT
+      LAYER met5 ;
+      RECT 26.000 26.000 592.000 31.000 ;
+    END
+  END VDD
+  PIN VSS
+    DIRECTION INOUT ;
+    USE GROUND ;
+    PORT
+      LAYER met5 ;
+      RECT 26.000 34.000 592.000 39.000 ;
+    END
+  END VSS
+  OBS
+    LAYER met4 ;
+      RECT 26.000 26.000 592.000 592.000 ;
+    LAYER met5 ;
+      RECT 26.000 26.000 592.000 592.000 ;
+  END
+END can_fd_controller_top
+
+END LIBRARY

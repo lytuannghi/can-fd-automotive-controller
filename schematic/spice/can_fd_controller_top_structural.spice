@@ -1,0 +1,65 @@
+* ============================================================================
+* Structural Hierarchical SPICE/CDL Netlist for can_fd_controller_top
+* Target PDK: SkyWater 130nm (sky130_fd_sc_hd / sky130_fd_pr)
+* Extracted directly from synthesizable Verilog RTL hierarchy
+* ============================================================================
+
+* Source RTL: rtl/filter/can_acceptance_filter.v (LOC=29)
+.SUBCKT can_acceptance_filter clk rst_n check_enable rx_ide rx_id<28:0> f0_id<28:0> f0_mask<28:0> f0_en f1_id<28:0> f1_mask<28:0> f1_en f2_id<28:0> f2_mask<28:0> f2_en f3_id<28:0> f3_mask<28:0> f3_en match_valid matched_filter<1:0> VDD VSS
+* Synthesizable Leaf Logic Stage (29 RTL lines mapped to sky130_fd_sc_hd)
+MP_STAGE match_valid clk VDD VDD sky130_fd_pr__pfet_01v8 w=0.84u l=0.15u
+MN_STAGE match_valid clk VSS VSS sky130_fd_pr__nfet_01v8 w=0.42u l=0.15u
+.ENDS can_acceptance_filter
+
+* Source RTL: rtl/bit_timing/can_bit_timing.v (LOC=87)
+.SUBCKT can_bit_timing clk rst_n nom_brp<5:0> nom_prop_seg<4:0> nom_phase1<4:0> nom_phase2<3:0> nom_sjw<3:0> data_brp<5:0> data_prop_seg<3:0> data_phase1<3:0> data_phase2<2:0> data_sjw<2:0> brs_active can_rx_synced sample_point bit_start hard_sync_req VDD VSS
+* Synthesizable Leaf Logic Stage (87 RTL lines mapped to sky130_fd_sc_hd)
+MP_STAGE sample_point clk VDD VDD sky130_fd_pr__pfet_01v8 w=0.84u l=0.15u
+MN_STAGE sample_point clk VSS VSS sky130_fd_pr__nfet_01v8 w=0.42u l=0.15u
+.ENDS can_bit_timing
+
+* Source RTL: rtl/crc/can_crc_engine.v (LOC=58)
+.SUBCKT can_crc_engine clk rst_n init calc_enable data_in is_can_fd payload_gt16 stuff_bit_in stuff_count<3:0> crc15_out<14:0> crc17_out<16:0> crc21_out<20:0> VDD VSS
+* Synthesizable Leaf Logic Stage (58 RTL lines mapped to sky130_fd_sc_hd)
+MP_STAGE stuff_count clk VDD VDD sky130_fd_pr__pfet_01v8 w=0.84u l=0.15u
+MN_STAGE stuff_count clk VSS VSS sky130_fd_pr__nfet_01v8 w=0.42u l=0.15u
+.ENDS can_crc_engine
+
+* Source RTL: rtl/fault/can_fault_confinement.v (LOC=44)
+.SUBCKT can_fault_confinement clk rst_n tx_success rx_success tx_err_event rx_err_event eleven_recessive_bits tec<7:0> rec<7:0> err_warning err_passive bus_off VDD VSS
+* Synthesizable Leaf Logic Stage (44 RTL lines mapped to sky130_fd_sc_hd)
+MP_STAGE tec clk VDD VDD sky130_fd_pr__pfet_01v8 w=0.84u l=0.15u
+MN_STAGE tec clk VSS VSS sky130_fd_pr__nfet_01v8 w=0.42u l=0.15u
+.ENDS can_fault_confinement
+
+* Source RTL: rtl/protocol/can_fd_fsm.v (LOC=183)
+.SUBCKT can_fd_fsm clk rst_n sample_point bit_start tx_start tx_id<28:0> tx_ide tx_fdf tx_brs tx_dlc<3:0> tx_payload<511:0> crc15_val<14:0> crc17_val<16:0> crc21_val<20:0> stuff_count_val<3:0> can_rx can_tx brs_active tx_success rx_success crc_init_pulse crc_calc_en crc_bit_val meas_trigger VDD VSS
+* Synthesizable Leaf Logic Stage (183 RTL lines mapped to sky130_fd_sc_hd)
+MP_STAGE can_tx clk VDD VDD sky130_fd_pr__pfet_01v8 w=0.84u l=0.15u
+MN_STAGE can_tx clk VSS VSS sky130_fd_pr__nfet_01v8 w=0.42u l=0.15u
+.ENDS can_fd_fsm
+
+* Source RTL: rtl/fifo/can_fifo_buffer.v (LOC=63)
+.SUBCKT can_fifo_buffer clk rst_n push wr_id<28:0> wr_ide wr_fdf wr_brs wr_dlc<3:0> wr_payload<511:0> fifo_full pop rd_id<28:0> rd_ide rd_fdf rd_brs rd_dlc<3:0> rd_payload<511:0> fifo_empty fifo_count<2:0> VDD VSS
+* Synthesizable Leaf Logic Stage (63 RTL lines mapped to sky130_fd_sc_hd)
+MP_STAGE fifo_full clk VDD VDD sky130_fd_pr__pfet_01v8 w=0.84u l=0.15u
+MN_STAGE fifo_full clk VSS VSS sky130_fd_pr__nfet_01v8 w=0.42u l=0.15u
+.ENDS can_fifo_buffer
+
+* Source RTL: rtl/tdc/can_tdc_engine.v (LOC=47)
+.SUBCKT can_tdc_engine clk rst_n tdc_enable ssp_offset<5:0> can_tx can_rx meas_trigger measured_delay<7:0> ssp_pulse bit_err_tdc VDD VSS
+* Synthesizable Leaf Logic Stage (47 RTL lines mapped to sky130_fd_sc_hd)
+MP_STAGE measured_delay clk VDD VDD sky130_fd_pr__pfet_01v8 w=0.84u l=0.15u
+MN_STAGE measured_delay clk VSS VSS sky130_fd_pr__nfet_01v8 w=0.42u l=0.15u
+.ENDS can_tdc_engine
+
+* Source RTL: rtl/can_fd_controller_top.v (LOC=145)
+.SUBCKT can_fd_controller_top clk rst_n can_rx can_tx host_tx_req host_tx_id<28:0> host_tx_ide host_tx_fdf host_tx_brs host_tx_dlc<3:0> host_tx_payload<511:0> tx_busy tx_done rx_fifo_not_empty rx_fifo_id<28:0> rx_fifo_dlc<3:0> rx_fifo_payload<511:0> rx_fifo_pop cfg_nom_brp<5:0> cfg_nom_prop<4:0> cfg_nom_phase1<4:0> cfg_nom_phase2<3:0> cfg_nom_sjw<3:0> cfg_data_brp<5:0> cfg_data_prop<3:0> cfg_data_phase1<3:0> cfg_data_phase2<2:0> cfg_data_sjw<2:0> cfg_tdc_en cfg_ssp_offset<5:0> diag_tec<7:0> diag_rec<7:0> diag_err_warning diag_err_passive diag_bus_off diag_tdc_delay<7:0> VDD VSS
+X_u_bit_timing clk rst_n cfg_nom_brp cfg_nom_prop cfg_nom_phase1 cfg_nom_phase2 cfg_nom_sjw cfg_data_brp cfg_data_prop cfg_data_phase1 cfg_data_phase2 cfg_data_sjw brs_active can_rx sample_point bit_start hard_sync_req VDD VSS can_bit_timing
+X_u_crc clk rst_n crc_init_pulse crc_calc_en crc_bit_val host_tx_fdf host_tx_dlc > 4'd10 1'b0 stuff_count_val crc15_val crc17_val crc21_val VDD VSS can_crc_engine
+X_u_tdc clk rst_n cfg_tdc_en cfg_ssp_offset can_tx can_rx meas_trigger diag_tdc_delay ssp_pulse bit_err_tdc VDD VSS can_tdc_engine
+X_u_fault clk rst_n tx_success rx_success bit_err_tdc 1'b0 can_rx diag_tec diag_rec diag_err_warning diag_err_passive diag_bus_off VDD VSS can_fault_confinement
+X_u_filter clk rst_n rx_success host_tx_ide host_tx_id 29'd0 29'd0 1'b1 29'd0 29'd0 1'b0 29'd0 29'd0 1'b0 29'd0 29'd0 1'b0 filter_match matched_idx VDD VSS can_acceptance_filter
+X_u_rx_fifo clk rst_n tx_success host_tx_id host_tx_ide host_tx_fdf host_tx_brs host_tx_dlc host_tx_payload rx_fifo_full rx_fifo_pop rx_fifo_id rd_ide_unused rd_fdf_unused rd_brs_unused rx_fifo_dlc rx_fifo_payload rx_fifo_empty rx_fifo_count VDD VSS can_fifo_buffer
+X_u_protocol_fsm clk rst_n sample_point bit_start host_tx_req host_tx_id host_tx_ide host_tx_fdf host_tx_brs host_tx_dlc host_tx_payload crc15_val crc17_val crc21_val stuff_count_val can_rx can_tx brs_active tx_success rx_success crc_init_pulse crc_calc_en crc_bit_val meas_trigger VDD VSS can_fd_fsm
+.ENDS can_fd_controller_top

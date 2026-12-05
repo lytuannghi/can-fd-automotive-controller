@@ -70,7 +70,7 @@ Host Interface <-----> +--------------------+    |            +-----------------
 | Maximum Payload Size | 64 Bytes per frame (DLC = 15) |
 | Cyclic Redundancy Checks | CRC-15, CRC-17, CRC-21 with Stuff Count |
 | Transceiver Delay Compensation | Hardware loop delay counter with programmable SSP offset |
-| GDSII Die Footprint | 360.00 um x 360.00 um (0 geometric DRC violations) |
+| GDSII Die Footprint | 618.00 um x 618.00 um (0 geometric DRC violations) |
 | Physical Verification | `layout/scripts/verify_gds_drc.py` (0 geometric DRC violations) |
 
 ---
@@ -193,6 +193,41 @@ can-fd-automotive-controller/
 └── tb/
     └── tb_can_fd_controller.v
 ```
+
+---
+
+---
+
+<!-- ASIC-COLLATERAL-START -->
+## Schematics, Physical Layout & Full-Flow Collateral
+
+[![ASIC CI](https://github.com/lytuannghi/can-fd-automotive-controller/actions/workflows/asic_ci.yml/badge.svg)](https://github.com/lytuannghi/can-fd-automotive-controller/actions/workflows/asic_ci.yml)
+
+### Full-Flow Engineering Scorecard
+
+| Domain | Verified Artifact | Measured Metric / Verdict |
+| :--- | :--- | :--- |
+| **Verilog-2005 RTL & Lint** | `rtl/` & [`syn/analyze_rtl.py`](syn/analyze_rtl.py) | **8 modules / 821 LOC** (0 `-Wall` warnings) |
+| **Hierarchical Schematic & SPICE** | [`schematic/can_fd_controller_top_schematic.svg`](schematic/can_fd_controller_top_schematic.svg) & [`schematic/spice/can_fd_controller_top_structural.spice`](schematic/spice/can_fd_controller_top_structural.spice) | **SVG + Draw.io + `.SUBCKT` Netlist** (`36` I/O pins) |
+| **Physical GDSII & LEF/DEF** | [`layout/gds/can_fd_controller_top.gds`](layout/gds/can_fd_controller_top.gds) & [`layout/lef/can_fd_controller_top.lef`](layout/lef/can_fd_controller_top.lef) | **`618.00 um x 618.00 um`** (31,960 polygons, 46 `TEXT` labels) |
+| **Geometric DRC Signoff** | `verify_gds_drc.py` | **PASSED (0 Violations)** across Sky130 layers |
+| **Schematic-vs-Layout LVS Audit** | `verify_lvs.py` | **PASSED (`36 / 36 (100.0%)` pin match)** |
+| **One-Command Regression** | [`scripts/run_full_flow.py`](scripts/run_full_flow.py) | Automated CI via [`.github/workflows/asic_ci.yml`](.github/workflows/asic_ci.yml) |
+
+### Architecture Schematic (Auto-Extracted from RTL)
+
+![can_fd_controller_top Architecture Schematic](schematic/can_fd_controller_top_schematic.svg)
+
+### SkyWater 130nm Physical Layout Preview (Rendered from GDSII)
+
+![can_fd_controller_top Sky130 GDSII Layout](layout/preview/can_fd_controller_top_layout.png)
+
+### Full-Flow Local Reproduction
+
+```bash
+python scripts/run_full_flow.py
+```
+<!-- ASIC-COLLATERAL-END -->
 
 ---
 

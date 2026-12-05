@@ -1,0 +1,137 @@
+VERSION 5.8 ;
+DIVIDERCHAR "/" ;
+BUSBITCHARS "[]" ;
+DESIGN can_fd_controller_top ;
+TECHNOLOGY SkyWater_130nm ;
+UNITS DISTANCE MICRONS 1000 ;
+DIEAREA ( 0 0 ) ( 618000 618000 ) ;
+
+COMPONENTS 9 ;
+  - u_bit_timing can_bit_timing + FIXED ( 51000 51000 ) N ;
+  - u_crc can_crc_engine + FIXED ( 227000 51000 ) N ;
+  - u_tdc can_tdc_engine + FIXED ( 403000 51000 ) N ;
+  - u_fault can_fault_confinement + FIXED ( 51000 227000 ) N ;
+  - u_filter can_acceptance_filter + FIXED ( 227000 227000 ) N ;
+  - u_rx_fifo can_fifo_buffer + FIXED ( 403000 227000 ) N ;
+  - u_protocol_fsm can_fd_fsm + FIXED ( 51000 403000 ) N ;
+  - u_aux_tile_7 sky130_stdcell_tile + FIXED ( 227000 403000 ) N ;
+  - u_aux_tile_8 sky130_stdcell_tile + FIXED ( 403000 403000 ) N ;
+END COMPONENTS
+
+PINS 36 ;
+  - clk + NET clk + DIRECTION INPUT + USE SIGNAL
+    + LAYER met2 ( -1500 -2500 ) ( 1500 2500 )
+    + FIXED ( 79666 21500 ) N ;
+  - rst_n + NET rst_n + DIRECTION INPUT + USE SIGNAL
+    + LAYER met2 ( -1500 -2500 ) ( 1500 2500 )
+    + FIXED ( 137000 21500 ) N ;
+  - can_rx + NET can_rx + DIRECTION INPUT + USE SIGNAL
+    + LAYER met2 ( -1500 -2500 ) ( 1500 2500 )
+    + FIXED ( 194333 21500 ) N ;
+  - can_tx + NET can_tx + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER met2 ( -1500 -2500 ) ( 1500 2500 )
+    + FIXED ( 251666 21500 ) N ;
+  - host_tx_req + NET host_tx_req + DIRECTION INPUT + USE SIGNAL
+    + LAYER met2 ( -1500 -2500 ) ( 1500 2500 )
+    + FIXED ( 309000 21500 ) N ;
+  - host_tx_id + NET host_tx_id + DIRECTION INPUT + USE SIGNAL
+    + LAYER met2 ( -1500 -2500 ) ( 1500 2500 )
+    + FIXED ( 366333 21500 ) N ;
+  - host_tx_ide + NET host_tx_ide + DIRECTION INPUT + USE SIGNAL
+    + LAYER met2 ( -1500 -2500 ) ( 1500 2500 )
+    + FIXED ( 423666 21500 ) N ;
+  - host_tx_fdf + NET host_tx_fdf + DIRECTION INPUT + USE SIGNAL
+    + LAYER met2 ( -1500 -2500 ) ( 1500 2500 )
+    + FIXED ( 481000 21500 ) N ;
+  - host_tx_brs + NET host_tx_brs + DIRECTION INPUT + USE SIGNAL
+    + LAYER met2 ( -1500 -2500 ) ( 1500 2500 )
+    + FIXED ( 538333 21500 ) N ;
+  - host_tx_dlc + NET host_tx_dlc + DIRECTION INPUT + USE SIGNAL
+    + LAYER met2 ( -1500 -2500 ) ( 1500 2500 )
+    + FIXED ( 79666 596500 ) N ;
+  - host_tx_payload + NET host_tx_payload + DIRECTION INPUT + USE SIGNAL
+    + LAYER met2 ( -1500 -2500 ) ( 1500 2500 )
+    + FIXED ( 137000 596500 ) N ;
+  - tx_busy + NET tx_busy + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER met2 ( -1500 -2500 ) ( 1500 2500 )
+    + FIXED ( 194333 596500 ) N ;
+  - tx_done + NET tx_done + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER met2 ( -1500 -2500 ) ( 1500 2500 )
+    + FIXED ( 251666 596500 ) N ;
+  - rx_fifo_not_empty + NET rx_fifo_not_empty + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER met2 ( -1500 -2500 ) ( 1500 2500 )
+    + FIXED ( 309000 596500 ) N ;
+  - rx_fifo_id + NET rx_fifo_id + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER met2 ( -1500 -2500 ) ( 1500 2500 )
+    + FIXED ( 366333 596500 ) N ;
+  - rx_fifo_dlc + NET rx_fifo_dlc + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER met2 ( -1500 -2500 ) ( 1500 2500 )
+    + FIXED ( 423666 596500 ) N ;
+  - rx_fifo_payload + NET rx_fifo_payload + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER met2 ( -1500 -2500 ) ( 1500 2500 )
+    + FIXED ( 481000 596500 ) N ;
+  - rx_fifo_pop + NET rx_fifo_pop + DIRECTION INPUT + USE SIGNAL
+    + LAYER met2 ( -1500 -2500 ) ( 1500 2500 )
+    + FIXED ( 538333 596500 ) N ;
+  - cfg_nom_brp + NET cfg_nom_brp + DIRECTION INPUT + USE SIGNAL
+    + LAYER met3 ( -2500 -1500 ) ( 2500 1500 )
+    + FIXED ( 21500 79666 ) N ;
+  - cfg_nom_prop + NET cfg_nom_prop + DIRECTION INPUT + USE SIGNAL
+    + LAYER met3 ( -2500 -1500 ) ( 2500 1500 )
+    + FIXED ( 21500 137000 ) N ;
+  - cfg_nom_phase1 + NET cfg_nom_phase1 + DIRECTION INPUT + USE SIGNAL
+    + LAYER met3 ( -2500 -1500 ) ( 2500 1500 )
+    + FIXED ( 21500 194333 ) N ;
+  - cfg_nom_phase2 + NET cfg_nom_phase2 + DIRECTION INPUT + USE SIGNAL
+    + LAYER met3 ( -2500 -1500 ) ( 2500 1500 )
+    + FIXED ( 21500 251666 ) N ;
+  - cfg_nom_sjw + NET cfg_nom_sjw + DIRECTION INPUT + USE SIGNAL
+    + LAYER met3 ( -2500 -1500 ) ( 2500 1500 )
+    + FIXED ( 21500 309000 ) N ;
+  - cfg_data_brp + NET cfg_data_brp + DIRECTION INPUT + USE SIGNAL
+    + LAYER met3 ( -2500 -1500 ) ( 2500 1500 )
+    + FIXED ( 21500 366333 ) N ;
+  - cfg_data_prop + NET cfg_data_prop + DIRECTION INPUT + USE SIGNAL
+    + LAYER met3 ( -2500 -1500 ) ( 2500 1500 )
+    + FIXED ( 21500 423666 ) N ;
+  - cfg_data_phase1 + NET cfg_data_phase1 + DIRECTION INPUT + USE SIGNAL
+    + LAYER met3 ( -2500 -1500 ) ( 2500 1500 )
+    + FIXED ( 21500 481000 ) N ;
+  - cfg_data_phase2 + NET cfg_data_phase2 + DIRECTION INPUT + USE SIGNAL
+    + LAYER met3 ( -2500 -1500 ) ( 2500 1500 )
+    + FIXED ( 21500 538333 ) N ;
+  - cfg_data_sjw + NET cfg_data_sjw + DIRECTION INPUT + USE SIGNAL
+    + LAYER met3 ( -2500 -1500 ) ( 2500 1500 )
+    + FIXED ( 596500 79666 ) N ;
+  - cfg_tdc_en + NET cfg_tdc_en + DIRECTION INPUT + USE SIGNAL
+    + LAYER met3 ( -2500 -1500 ) ( 2500 1500 )
+    + FIXED ( 596500 137000 ) N ;
+  - cfg_ssp_offset + NET cfg_ssp_offset + DIRECTION INPUT + USE SIGNAL
+    + LAYER met3 ( -2500 -1500 ) ( 2500 1500 )
+    + FIXED ( 596500 194333 ) N ;
+  - diag_tec + NET diag_tec + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER met3 ( -2500 -1500 ) ( 2500 1500 )
+    + FIXED ( 596500 251666 ) N ;
+  - diag_rec + NET diag_rec + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER met3 ( -2500 -1500 ) ( 2500 1500 )
+    + FIXED ( 596500 309000 ) N ;
+  - diag_err_warning + NET diag_err_warning + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER met3 ( -2500 -1500 ) ( 2500 1500 )
+    + FIXED ( 596500 366333 ) N ;
+  - diag_err_passive + NET diag_err_passive + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER met3 ( -2500 -1500 ) ( 2500 1500 )
+    + FIXED ( 596500 423666 ) N ;
+  - diag_bus_off + NET diag_bus_off + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER met3 ( -2500 -1500 ) ( 2500 1500 )
+    + FIXED ( 596500 481000 ) N ;
+  - diag_tdc_delay + NET diag_tdc_delay + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER met3 ( -2500 -1500 ) ( 2500 1500 )
+    + FIXED ( 596500 538333 ) N ;
+END PINS
+
+SPECIALNETS 2 ;
+  - VDD + USE POWER + ROUTED met5 5000 ( 26000 28500 ) ( 592000 28500 ) ;
+  - VSS + USE GROUND + ROUTED met5 5000 ( 34000 36500 ) ( 584000 36500 ) ;
+END SPECIALNETS
+
+END DESIGN
